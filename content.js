@@ -1,0 +1,137 @@
+// Leo y Comprendo — contenido: 8 textos y 40 preguntas de nivel literal.
+// Cada pregunta indica en "evidencia" el fragmento exacto del texto donde está la respuesta.
+// "correcta" es el índice (0 a 3) de la opción correcta.
+window.CONTENIDO = [
+  {
+    id: 'T1', titulo: 'La cometa de Samuel', tipo: 'Narrativo',
+    parrafos: [
+      'En agosto, Samuel y su abuelo Jorge decidieron hacer una cometa. Primero, buscaron tres varillas delgadas de guadua. Después, las amarraron con hilo en forma de estrella. Luego, cubrieron la estructura con papel seda de color verde y le pegaron una cola larga hecha con tiras de tela.',
+      'El domingo fueron a la cancha del barrio. Samuel corrió con la cometa, pero esta cayó al suelo dos veces.',
+      '—Tienes que correr contra el viento y soltar el hilo poco a poco —le explicó el abuelo.',
+      'Samuel lo intentó de nuevo. Esta vez la cometa subió alto y se quedó flotando sobre los árboles. Sus amigos Luisa y Kevin se acercaron a mirarla y aplaudieron.',
+      'Al final de la tarde, el hilo se enredó en un árbol. El abuelo lo desenredó con cuidado y la cometa volvió a sus manos sin romperse. Samuel decidió guardarla para elevarla otra vez el siguiente fin de semana.'
+    ],
+    preguntas: [
+      { id: 'T1P1', tipo: 'Personajes', enunciado: '¿Con quién hizo Samuel la cometa?', opciones: ['Con su abuelo Jorge', 'Con su amiga Luisa', 'Con su amigo Kevin', 'Con su papá'], correcta: 0, evidencia: 'Samuel y su abuelo Jorge decidieron hacer una cometa' },
+      { id: 'T1P2', tipo: 'Datos explícitos', enunciado: '¿De qué color era el papel de la cometa?', opciones: ['Rojo', 'Azul', 'Verde', 'Amarillo'], correcta: 2, evidencia: 'papel seda de color verde' },
+      { id: 'T1P3', tipo: 'Datos explícitos', enunciado: '¿Cuántas veces cayó la cometa al suelo?', opciones: ['Una vez', 'Dos veces', 'Tres veces', 'Ninguna vez'], correcta: 1, evidencia: 'esta cayó al suelo dos veces' },
+      { id: 'T1P4', tipo: 'Datos explícitos', enunciado: '¿Qué le explicó el abuelo a Samuel?', opciones: ['Que debía correr a favor del viento', 'Que debía correr contra el viento y soltar el hilo poco a poco', 'Que debía esperar a que no hubiera viento', 'Que debía cambiar la cola de la cometa'], correcta: 1, evidencia: 'Tienes que correr contra el viento y soltar el hilo poco a poco' },
+      { id: 'T1P5', tipo: 'Secuencia', enunciado: '¿Qué pasó al final de la tarde?', opciones: ['La cometa se rompió', 'Luisa se llevó la cometa', 'El hilo se enredó en un árbol', 'Empezó a llover'], correcta: 2, evidencia: 'Al final de la tarde, el hilo se enredó en un árbol' }
+    ]
+  },
+  {
+    id: 'T2', titulo: 'El Puente del Humilladero', tipo: 'Informativo',
+    parrafos: [
+      'El Puente del Humilladero es uno de los lugares más conocidos de Popayán. Fue construido a finales del siglo XIX y lo diseñó el fraile italiano Serafín Barbetti con la ayuda de un ingeniero alemán.',
+      'El puente tiene doce arcos de medio punto. Los arcos del centro son más anchos que los demás. Para construirlo se usaron ladrillos y calicanto, una mezcla de piedra y cal.',
+      'Su nombre tiene una historia curiosa. Antes de que existiera el puente, el terreno tenía una falla que obligaba a las personas a subir inclinadas, casi de rodillas, como si se humillaran. Por eso el lugar se llamó Humilladero.',
+      'Durante muchos años, el puente fue la entrada principal a la ciudad. Hoy ya no cumple esa función, pero sigue siendo un monumento histórico y un mirador desde donde se observa la ciudad.'
+    ],
+    preguntas: [
+      { id: 'T2P1', tipo: 'Personajes', enunciado: '¿Quién diseñó el Puente del Humilladero?', opciones: ['Un alcalde de Popayán', 'El fraile italiano Serafín Barbetti', 'Un grupo de estudiantes', 'Un arquitecto español'], correcta: 1, evidencia: 'lo diseñó el fraile italiano Serafín Barbetti' },
+      { id: 'T2P2', tipo: 'Datos explícitos', enunciado: '¿Cuántos arcos tiene el puente?', opciones: ['Seis', 'Ocho', 'Diez', 'Doce'], correcta: 3, evidencia: 'El puente tiene doce arcos de medio punto' },
+      { id: 'T2P3', tipo: 'Datos explícitos', enunciado: '¿Con qué materiales se construyó el puente?', opciones: ['Con ladrillos y calicanto', 'Con madera y guadua', 'Con hierro y vidrio', 'Con cemento y acero'], correcta: 0, evidencia: 'se usaron ladrillos y calicanto' },
+      { id: 'T2P4', tipo: 'Causa explícita', enunciado: 'Según el texto, ¿por qué el lugar se llamó Humilladero?', opciones: ['Porque allí vivía un hombre humilde', 'Porque el río pasaba por debajo', 'Porque las personas debían subir inclinadas, casi de rodillas', 'Porque el puente era muy bajo'], correcta: 2, evidencia: 'obligaba a las personas a subir inclinadas, casi de rodillas' },
+      { id: 'T2P5', tipo: 'Datos explícitos', enunciado: '¿Para qué sirvió el puente durante muchos años?', opciones: ['Como mercado', 'Como entrada principal a la ciudad', 'Como escuela', 'Como estación de bus'], correcta: 1, evidencia: 'el puente fue la entrada principal a la ciudad' }
+    ]
+  },
+  {
+    id: 'T3', titulo: 'Un domingo en el Morro', tipo: 'Narrativo',
+    parrafos: [
+      'Tomás vive en Popayán, pero nunca había subido al Morro de Tulcán. Un domingo por la mañana, su papá le propuso caminar hasta allá. Tomás llevó una gorra y una botella de agua.',
+      'Subieron despacio por el sendero. A mitad de la subida, Tomás se detuvo a descansar y vio a varios niños elevando cometas.',
+      'Cuando llegaron a la cima, el papá le explicó: —Este morro no es una montaña cualquiera. Es una pirámide que construyeron los pueblos indígenas mucho antes de que existiera la ciudad.',
+      'Tomás se quedó sorprendido. Desde arriba se veían los techos rojos, las iglesias blancas y las montañas verdes que rodean a Popayán. Con el dedo buscó la Torre del Reloj y, después de un rato, la encontró.',
+      'Antes de bajar, se tomaron una foto juntos. En la tarde, Tomás le contó a su hermana Sara todo lo que había aprendido y le prometió llevarla el próximo domingo.'
+    ],
+    preguntas: [
+      { id: 'T3P1', tipo: 'Personajes', enunciado: '¿Con quién subió Tomás al Morro?', opciones: ['Con su hermana Sara', 'Con su papá', 'Con su mamá', 'Con su profesor'], correcta: 1, evidencia: 'su papá le propuso caminar hasta allá' },
+      { id: 'T3P2', tipo: 'Datos explícitos', enunciado: '¿Qué llevó Tomás?', opciones: ['Una cometa y una gorra', 'Una cámara y una sombrilla', 'Una gorra y una botella de agua', 'Un libro y una botella de agua'], correcta: 2, evidencia: 'Tomás llevó una gorra y una botella de agua' },
+      { id: 'T3P3', tipo: 'Secuencia', enunciado: '¿Qué vio Tomás a mitad de la subida?', opciones: ['Varios niños elevando cometas', 'Un perro perdido', 'Un vendedor de helados', 'Una procesión'], correcta: 0, evidencia: 'vio a varios niños elevando cometas' },
+      { id: 'T3P4', tipo: 'Datos explícitos', enunciado: 'Según el papá, ¿quiénes construyeron la pirámide?', opciones: ['Los españoles', 'Los abuelos de Tomás', 'Los pueblos indígenas', 'Los habitantes actuales de Popayán'], correcta: 2, evidencia: 'Es una pirámide que construyeron los pueblos indígenas' },
+      { id: 'T3P5', tipo: 'Datos explícitos', enunciado: '¿Qué buscó Tomás con el dedo desde la cima?', opciones: ['Su casa', 'La Torre del Reloj', 'Su escuela', 'El río'], correcta: 1, evidencia: 'Con el dedo buscó la Torre del Reloj' }
+    ]
+  },
+  {
+    id: 'T4', titulo: 'La Semana Santa de Popayán', tipo: 'Informativo',
+    parrafos: [
+      'La Semana Santa de Popayán es una de las tradiciones más antiguas de Colombia. Se celebra desde la época colonial y cada año reúne a habitantes y visitantes de muchos lugares.',
+      'Lo más conocido son las procesiones. Entre el martes y el sábado anteriores al Domingo de Pascua se realizan cinco procesiones en las noches, entre las ocho y las once. Cada una recorre cerca de dos kilómetros por las calles del centro histórico.',
+      'En las procesiones desfilan los pasos, que son imágenes que representan la Pasión de Cristo. La mayoría son esculturas de madera de finales del siglo XVII. Los pasos van adornados con muchas flores y los llevan en hombros los cargueros. A su lado caminan filas de personas con velas encendidas, llamadas cirios.',
+      'En 2009, la Unesco incluyó las procesiones de Semana Santa de Popayán en la Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad. Esto significa que son una tradición valiosa para todo el mundo y que se debe proteger.'
+    ],
+    preguntas: [
+      { id: 'T4P1', tipo: 'Datos explícitos', enunciado: '¿Cuántas procesiones se realizan?', opciones: ['Tres', 'Cinco', 'Siete', 'Doce'], correcta: 1, evidencia: 'se realizan cinco procesiones' },
+      { id: 'T4P2', tipo: 'Tiempo', enunciado: '¿Entre qué horas se realizan las procesiones?', opciones: ['Entre las seis y las ocho de la mañana', 'Entre las doce y las tres de la tarde', 'Entre las ocho y las once de la noche', 'Entre las diez y las doce de la noche'], correcta: 2, evidencia: 'en las noches, entre las ocho y las once' },
+      { id: 'T4P3', tipo: 'Datos explícitos', enunciado: '¿Qué son los pasos?', opciones: ['Las personas que llevan velas', 'Imágenes que representan la Pasión de Cristo', 'Las calles del centro histórico', 'Los vestidos de los cargueros'], correcta: 1, evidencia: 'los pasos, que son imágenes que representan la Pasión de Cristo' },
+      { id: 'T4P4', tipo: 'Datos explícitos', enunciado: '¿Cómo se llaman las velas encendidas que lleva la gente?', opciones: ['Cirios', 'Faroles', 'Pasos', 'Antorchas'], correcta: 0, evidencia: 'velas encendidas, llamadas cirios' },
+      { id: 'T4P5', tipo: 'Tiempo', enunciado: '¿En qué año la Unesco incluyó las procesiones en su lista?', opciones: ['1961', '2005', '2009', '2019'], correcta: 2, evidencia: 'En 2009, la Unesco incluyó las procesiones' }
+    ]
+  },
+  {
+    id: 'T5', titulo: 'Martes de mercado en Silvia', tipo: 'Narrativo',
+    parrafos: [
+      'Mariana viajó con su tío Andrés al municipio de Silvia, en el Cauca. Salieron de Popayán muy temprano, en un bus que subía por la montaña. Después de un largo viaje, llegaron a la plaza.',
+      'Era martes, el día de mercado. Mariana vio a muchas personas del pueblo misak que llegaban a vender sus productos. Le llamó la atención su ropa: las mujeres llevaban faldas negras y capas de color azul eléctrico, y los hombres usaban ponchos negros y faldas azules.',
+      'El tío Andrés compró papas, cebollas y una mochila tejida para regalarle a la mamá de Mariana. Mariana, en cambio, escogió un collar de chaquiras de colores.',
+      'Antes de regresar, se sentaron en la plaza a tomar aguapanela caliente, porque hacía mucho frío. En el bus de regreso, Mariana se quedó dormida abrazando su collar.'
+    ],
+    preguntas: [
+      { id: 'T5P1', tipo: 'Personajes', enunciado: '¿Con quién viajó Mariana a Silvia?', opciones: ['Con su mamá', 'Con su tío Andrés', 'Con su abuela', 'Con su profesora'], correcta: 1, evidencia: 'Mariana viajó con su tío Andrés' },
+      { id: 'T5P2', tipo: 'Tiempo', enunciado: '¿Qué día era el mercado?', opciones: ['Lunes', 'Martes', 'Sábado', 'Domingo'], correcta: 1, evidencia: 'Era martes, el día de mercado' },
+      { id: 'T5P3', tipo: 'Datos explícitos', enunciado: '¿De qué color eran las capas de las mujeres misak?', opciones: ['Rojo', 'Negro', 'Verde', 'Azul eléctrico'], correcta: 3, evidencia: 'capas de color azul eléctrico' },
+      { id: 'T5P4', tipo: 'Datos explícitos', enunciado: '¿Qué escogió Mariana en el mercado?', opciones: ['Una mochila tejida', 'Un collar de chaquiras de colores', 'Un poncho negro', 'Unas papas'], correcta: 1, evidencia: 'Mariana, en cambio, escogió un collar de chaquiras de colores' },
+      { id: 'T5P5', tipo: 'Causa explícita', enunciado: '¿Por qué tomaron aguapanela caliente?', opciones: ['Porque tenían mucha sed', 'Porque era el desayuno', 'Porque hacía mucho frío', 'Porque se la regalaron'], correcta: 2, evidencia: 'porque hacía mucho frío' }
+    ]
+  },
+  {
+    id: 'T6', titulo: 'El Parque Nacional Natural Puracé', tipo: 'Informativo',
+    parrafos: [
+      'Al oriente de Popayán se encuentra el Parque Nacional Natural Puracé. Fue creado en 1961 y es el primer parque nacional del departamento del Cauca. Tiene una extensión de 830 kilómetros cuadrados.',
+      'En el parque está el volcán Puracé, que mide más de 4500 metros de altura. Es un volcán activo; por eso, los científicos lo vigilan todo el tiempo.',
+      'El parque es muy importante para el agua de Colombia. Allí nacen cuatro ríos: el Magdalena, el Cauca, el Caquetá y el Patía.',
+      'En sus páramos vive el cóndor de los Andes, un ave enorme que vuela muy alto. En los años noventa, el cóndor fue reintroducido en el parque; es decir, se llevaron cóndores para que volvieran a vivir allí.',
+      'Por todo esto, los visitantes deben cuidar el parque: no dejar basura, no hacer ruido y seguir los caminos señalados.'
+    ],
+    preguntas: [
+      { id: 'T6P1', tipo: 'Tiempo', enunciado: '¿En qué año fue creado el parque?', opciones: ['1961', '1983', '2005', '2009'], correcta: 0, evidencia: 'Fue creado en 1961' },
+      { id: 'T6P2', tipo: 'Datos explícitos', enunciado: '¿Cuánto mide el volcán Puracé?', opciones: ['Menos de 1000 metros', 'Unos 2000 metros', 'Más de 4500 metros', 'Exactamente 830 metros'], correcta: 2, evidencia: 'mide más de 4500 metros de altura' },
+      { id: 'T6P3', tipo: 'Datos explícitos', enunciado: '¿Cuántos ríos nacen en el parque?', opciones: ['Dos', 'Tres', 'Cuatro', 'Cinco'], correcta: 2, evidencia: 'Allí nacen cuatro ríos' },
+      { id: 'T6P4', tipo: 'Datos explícitos', enunciado: '¿Qué ave vive en los páramos del parque?', opciones: ['El colibrí', 'El cóndor de los Andes', 'El loro', 'La garza'], correcta: 1, evidencia: 'En sus páramos vive el cóndor de los Andes' },
+      { id: 'T6P5', tipo: 'Causa explícita', enunciado: '¿Por qué los científicos vigilan el volcán todo el tiempo?', opciones: ['Porque es el más alto de Colombia', 'Porque es un volcán activo', 'Porque allí viven cóndores', 'Porque está cerca de un río'], correcta: 1, evidencia: 'Es un volcán activo; por eso, los científicos lo vigilan' }
+    ]
+  },
+  {
+    id: 'T7', titulo: 'Las empanadas de la abuela Rosa', tipo: 'Narrativo',
+    parrafos: [
+      'El sábado, Valentina se levantó temprano porque su abuela Rosa le iba a enseñar a preparar empanadas de pipián.',
+      'Primero, la abuela cocinó las papas y las machacó con un tenedor. Después, mezcló la papa con el maní molido y el achiote, que le dio a la mezcla un color naranja. Así quedó listo el pipián.',
+      'Luego, Valentina ayudó a amasar la masa de maíz y a formar pequeños círculos. En cada círculo puso una cucharada de pipián y lo cerró en forma de media luna. Por último, la abuela frió las empanadas en aceite caliente, porque ese paso era peligroso para una niña.',
+      '—En Popayán comemos empanadas de pipián desde hace mucho tiempo —le contó la abuela—. En 2005, la Unesco nombró a Popayán Ciudad de la Gastronomía, por la riqueza de su cocina.',
+      'Al mediodía, la familia se sentó a la mesa. Valentina sirvió las empanadas y se sintió orgullosa de su trabajo.'
+    ],
+    preguntas: [
+      { id: 'T7P1', tipo: 'Personajes', enunciado: '¿Quién le enseñó a Valentina a preparar empanadas?', opciones: ['Su mamá', 'Su abuela Rosa', 'Su tía', 'Su profesora'], correcta: 1, evidencia: 'su abuela Rosa le iba a enseñar' },
+      { id: 'T7P2', tipo: 'Datos explícitos', enunciado: '¿Con qué ingredientes se preparó el pipián?', opciones: ['Papa, maní y achiote', 'Maíz, queso y huevo', 'Arroz, carne y cebolla', 'Papa, pollo y tomate'], correcta: 0, evidencia: 'mezcló la papa con el maní molido y el achiote' },
+      { id: 'T7P3', tipo: 'Secuencia', enunciado: '¿Qué hizo la abuela después de cocinar las papas?', opciones: ['Las frió en aceite', 'Las machacó con un tenedor', 'Las puso en la masa', 'Las sirvió en la mesa'], correcta: 1, evidencia: 'cocinó las papas y las machacó con un tenedor' },
+      { id: 'T7P4', tipo: 'Causa explícita', enunciado: '¿Por qué la abuela frió las empanadas y no Valentina?', opciones: ['Porque Valentina estaba cansada', 'Porque ese paso era peligroso para una niña', 'Porque no había aceite', 'Porque la abuela tenía prisa'], correcta: 1, evidencia: 'porque ese paso era peligroso para una niña' },
+      { id: 'T7P5', tipo: 'Tiempo', enunciado: '¿En qué año la Unesco nombró a Popayán Ciudad de la Gastronomía?', opciones: ['1961', '2005', '2009', '2015'], correcta: 1, evidencia: 'En 2005, la Unesco nombró a Popayán Ciudad de la Gastronomía' }
+    ]
+  },
+  {
+    id: 'T8', titulo: 'El río Cauca', tipo: 'Informativo',
+    parrafos: [
+      'El río Cauca es uno de los ríos más importantes de Colombia y le da su nombre al departamento del Cauca. Nace en el Macizo Colombiano, una zona de montañas del sur del país donde también nacen otros grandes ríos.',
+      'Desde su nacimiento, el río Cauca recorre 965 kilómetros hasta unirse con el río Magdalena, cerca de Magangué, en el departamento de Bolívar. Juntos, los dos ríos llevan sus aguas hasta el mar Caribe.',
+      'En su recorrido, el río Cauca atraviesa valles y montañas. Sus aguas se usan para regar cultivos, para abastecer a muchas poblaciones y para producir energía eléctrica.',
+      'Sin embargo, el río tiene problemas. En algunos lugares recibe basuras y aguas sucias de las ciudades. Por eso es importante no arrojar desechos a los ríos y cuidar los nacimientos de agua.'
+    ],
+    preguntas: [
+      { id: 'T8P1', tipo: 'Lugar', enunciado: '¿Dónde nace el río Cauca?', opciones: ['En el mar Caribe', 'En el Macizo Colombiano', 'En Magangué', 'En el volcán Puracé'], correcta: 1, evidencia: 'Nace en el Macizo Colombiano' },
+      { id: 'T8P2', tipo: 'Datos explícitos', enunciado: '¿Cuántos kilómetros recorre el río Cauca hasta unirse con el Magdalena?', opciones: ['365', '830', '965', '4500'], correcta: 2, evidencia: 'recorre 965 kilómetros' },
+      { id: 'T8P3', tipo: 'Datos explícitos', enunciado: '¿Con qué río se une el río Cauca?', opciones: ['Con el río Patía', 'Con el río Caquetá', 'Con el río Magdalena', 'Con el río Molino'], correcta: 2, evidencia: 'hasta unirse con el río Magdalena' },
+      { id: 'T8P4', tipo: 'Lugar', enunciado: '¿Hasta dónde llevan sus aguas el río Cauca y el Magdalena juntos?', opciones: ['Hasta el océano Pacífico', 'Hasta el mar Caribe', 'Hasta un lago', 'Hasta Popayán'], correcta: 1, evidencia: 'llevan sus aguas hasta el mar Caribe' },
+      { id: 'T8P5', tipo: 'Datos explícitos', enunciado: 'Según el texto, ¿para qué se usan las aguas del río Cauca?', opciones: ['Solo para pescar', 'Para regar cultivos, abastecer poblaciones y producir energía', 'Solo para nadar', 'Para hacer carreteras'], correcta: 1, evidencia: 'Sus aguas se usan para regar cultivos, para abastecer a muchas poblaciones y para producir energía eléctrica' }
+    ]
+  }
+];

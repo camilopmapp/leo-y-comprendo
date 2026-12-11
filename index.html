@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leo y Comprendo</title>
+<meta name="description" content="Aplicación de comprensión lectora literal para grado quinto, con textos de Popayán y el Cauca. Funciona sin internet.">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="barra">
+  <button id="btnAtras" class="icono" aria-label="Volver" hidden>&#8592;</button>
+  <h1 id="tituloBarra">Leo y Comprendo</h1>
+  <span id="codigoBarra" class="codigo"></span>
+</header>
+
+<main id="app">
+  <!-- Inicio -->
+  <section id="vInicio" class="vista">
+    <div class="logo" aria-hidden="true">📖</div>
+    <h2>¡Hola!</h2>
+    <p class="guia">Escribe el código que te dio tu profesor. <strong>No escribas tu nombre.</strong></p>
+    <form id="formCodigo" autocomplete="off">
+      <label for="inCodigo" class="sr">Código</label>
+      <input id="inCodigo" maxlength="8" placeholder="Ejemplo: E07" inputmode="text" autocapitalize="characters" required>
+      <p id="errCodigo" class="error" hidden>El código debe tener de 2 a 8 letras o números, sin espacios.</p>
+      <button class="btn grande" type="submit">Entrar</button>
+    </form>
+    <button id="btnDocente" class="enlace">Soy docente</button>
+  </section>
+
+  <!-- Lista de lecturas -->
+  <section id="vLista" class="vista" hidden>
+    <p class="guia">Elige una lectura. Las estrellas muestran cuántas preguntas acertaste al primer intento.</p>
+    <ul id="lista" class="lista"></ul>
+    <button id="btnSalir" class="btn secundario">Cambiar de código</button>
+  </section>
+
+  <!-- Lectura -->
+  <section id="vLectura" class="vista" hidden>
+    <div class="herramientas">
+      <button id="btnAudio" class="btn audio">🔊 Escuchar</button>
+      <div class="tam">
+        <button id="btnMenos" class="icono" aria-label="Letra más pequeña">A−</button>
+        <button id="btnMas" class="icono" aria-label="Letra más grande">A+</button>
+      </div>
+    </div>
+    <p id="avisoVoz" class="aviso" hidden>Este celular no tiene voz en español disponible. Puedes leer el texto en silencio.</p>
+    <article id="texto" class="texto"></article>
+    <button id="btnIrPreguntas" class="btn grande">Ya leí. Ir a las preguntas</button>
+  </section>
+
+  <!-- Preguntas -->
+  <section id="vPregunta" class="vista" hidden>
+    <div class="progreso"><div id="barraProg"></div></div>
+    <p id="numPregunta" class="numero"></p>
+    <div class="enunciado-fila">
+      <h2 id="enunciado"></h2>
+      <button id="btnLeerPregunta" class="icono" aria-label="Escuchar la pregunta">🔊</button>
+    </div>
+    <div id="opciones" class="opciones"></div>
+    <div id="retro" class="retro" hidden></div>
+    <details id="verTexto" class="vertexto">
+      <summary>Ver el texto</summary>
+      <article id="textoMini" class="texto mini"></article>
+    </details>
+    <button id="btnSiguiente" class="btn grande" hidden>Siguiente</button>
+  </section>
+
+  <!-- Resultado -->
+  <section id="vResultado" class="vista" hidden>
+    <div class="logo" aria-hidden="true">🌟</div>
+    <h2 id="resTitulo"></h2>
+    <p id="resTexto" class="guia"></p>
+    <div id="resEstrellas" class="estrellas grande-e"></div>
+    <button id="btnOtra" class="btn grande">Elegir otra lectura</button>
+    <button id="btnRepetir" class="btn secundario">Repetir esta lectura</button>
+  </section>
+
+  <!-- Docente: PIN -->
+  <section id="vPin" class="vista" hidden>
+    <h2>Panel del docente</h2>
+    <p id="pinGuia" class="guia"></p>
+    <form id="formPin">
+      <input id="inPin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN de 4 a 6 números" required>
+      <p id="errPin" class="error" hidden></p>
+      <button class="btn grande" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <!-- Docente: panel -->
+  <section id="vDocente" class="vista" hidden>
+    <h2>Registro de uso</h2>
+    <p class="guia">Los datos se guardan solo en este celular y se identifican con códigos, sin nombres.</p>
+    <div id="resumen" class="tabla-cont"></div>
+    <div class="botones">
+      <button id="btnCsvRes" class="btn">Descargar respuestas (CSV)</button>
+      <button id="btnCsvLec" class="btn">Descargar lecturas (CSV)</button>
+      <button id="btnBorrar" class="btn peligro">Borrar todos los datos</button>
+      <button id="btnCerrarDoc" class="btn secundario">Salir del panel</button>
+    </div>
+    <p class="pie">Leo y Comprendo · versión <span id="version"></span></p>
+  </section>
+</main>
+
+<div id="confirmar" class="modal" hidden>
+  <div class="caja">
+    <p id="confTexto"></p>
+    <div class="botones-fila">
+      <button id="confNo" class="btn secundario">Cancelar</button>
+      <button id="confSi" class="btn peligro">Sí, borrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
