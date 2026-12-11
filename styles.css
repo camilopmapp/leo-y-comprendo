@@ -164,3 +164,5 @@ input::placeholder { text-transform: none; letter-spacing: 0; color: #8a948f; fo
 select { width: 100%; font: inherit; padding: 10px; border-radius: 10px; border: 2px solid var(--borde); background: #fff; }
 #vDocente h3 { margin: 20px 0 6px; font-size: 18px; }
 td.bajo { color: var(--mal); font-weight: 700; }
+/* v1.4: ilustración de cada texto */
+.ilustracion { display: block; width: calc(100% + 36px); height: auto; margin: -18px -18px 14px; border-radius: 16px 16px 0 0; border-bottom: 1px solid var(--borde); }

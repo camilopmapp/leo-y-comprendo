@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Dibujo infantil a crayón de una cancha de barrio en un día de viento, con una cometa en el cielo">
+  <defs>
+    <!-- trazo de niño: líneas temblorosas -->
+    <filter id="tem" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- relleno de crayón: rayado + grano de papel -->
+    <filter id="cra" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="8" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="12" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.5" result="ga"/>
+      <feComposite in="d" in2="ga" operator="in"/>
+    </filter>
+    <pattern id="garabato" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <path d="M0 4.5 H9" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <!-- cielo pintado a crayón, con trazos irregulares -->
+  <g filter="url(#cra)">
+    <rect x="-10" y="-10" width="420" height="160" fill="#9fd3f5"/>
+    <rect x="-10" y="-10" width="420" height="160" fill="url(#garabato)"/>
+  </g>
+  <!-- sol con rayos -->
+  <g filter="url(#cra)"><circle cx="356" cy="38" r="24" fill="#ffd23f"/></g>
+  <g filter="url(#tem)" stroke="#f29e0c" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M356 4v-6M318 38h-8M330 12l-6-6M332 66l-6 6M392 66l6 6"/>
+    <circle cx="356" cy="38" r="24" stroke="#e08a00" stroke-width="3"/>
+  </g>
+  <!-- nubes -->
+  <g filter="url(#cra)" fill="#ffffff">
+    <path d="M28 46c4-16 30-16 32-3 8-10 30-5 27 8 14 0 14 16 0 16H33c-14 0-16-16-5-21z"/>
+    <path d="M252 30c3-11 22-11 24-2 6-7 22-4 20 6 10 0 10 11 0 11h-40c-10 0-11-11-4-15z"/>
+  </g>
+  <g filter="url(#tem)" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round">
+    <path d="M28 46c4-16 30-16 32-3 8-10 30-5 27 8 14 0 14 16 0 16H33c-14 0-16-16-5-21z"/>
+    <path d="M252 30c3-11 22-11 24-2 6-7 22-4 20 6 10 0 10 11 0 11h-40c-10 0-11-11-4-15z"/>
+  </g>
+  <!-- viento en espirales -->
+  <g filter="url(#tem)" fill="none" stroke="#3a7bd5" stroke-width="3.5" stroke-linecap="round">
+    <path d="M60 96c30-8 54 6 84-2 22-6 22-22 8-22-10 0-12 12-2 14"/>
+    <path d="M268 92c24-6 42 4 66-2"/>
+  </g>
+  <!-- cometa sin colorear (solo contorno), lejos de los árboles -->
+  <g transform="translate(-42,0)" filter="url(#tem)" fill="none" stroke="#2b2b2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M232 26 L256 52 L232 90 L208 52 Z"/>
+    <path d="M208 52H256M232 26V90"/>
+    <path d="M232 90c-8 10 8 16 0 26s8 16 0 26" stroke-dasharray="5 5"/>
+  </g>
+  <g filter="url(#tem)" fill="none" stroke="#2b2b2b" stroke-width="1.8"><path d="M190 90 Q176 150 172 212"/></g>
+  <!-- lomas -->
+  <g filter="url(#cra)"><path d="M-10 156 C40 112 110 108 170 140 C220 110 300 106 410 142 L410 166 L-10 166Z" fill="#5cc06a"/></g>
+  <g filter="url(#tem)" fill="none" stroke="#2b2b2b" stroke-width="3"><path d="M-10 156 C40 112 110 108 170 140 C220 110 300 106 410 142"/></g>
+  <!-- casas -->
+  <g filter="url(#cra)">
+    <rect x="296" y="118" width="40" height="36" fill="#ffb84d"/><path d="M290 120 L316 98 L342 120Z" fill="#e63946"/>
+    <rect x="342" y="126" width="38" height="28" fill="#7fc8f8"/><path d="M336 128 L361 108 L386 128Z" fill="#c2185b"/>
+    <rect x="14" y="122" width="40" height="32" fill="#f7a1c4"/><path d="M8 124 L34 102 L60 124Z" fill="#e63946"/>
+  </g>
+  <g filter="url(#tem)" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round">
+    <rect x="296" y="118" width="40" height="36"/><path d="M290 120 L316 98 L342 120Z"/>
+    <rect x="342" y="126" width="38" height="28"/><path d="M336 128 L361 108 L386 128Z"/>
+    <rect x="14" y="122" width="40" height="32"/><path d="M8 124 L34 102 L60 124Z"/>
+    <path d="M310 154v-14h10v14M354 154v-12h10v12M28 154v-14h10v14"/>
+    <rect x="324" y="126" width="8" height="8"/><rect x="42" y="130" width="8" height="8"/>
+  </g>
+  <!-- cancha -->
+  <g filter="url(#cra)">
+    <path d="M-10 152 H410 V230 H-10Z" fill="#3fa34d"/>
+    <path d="M-10 152 H410 V230 H-10Z" fill="url(#garabato)"/>
+  </g>
+  <g filter="url(#tem)" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+    <path d="M36 212 L88 162 H312 L364 212"/><path d="M200 162 V212"/><ellipse cx="200" cy="187" rx="28" ry="11"/>
+  </g>
+  <g filter="url(#tem)" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"><path d="M102 168v-18h38v18"/></g>
+  <!-- árboles -->
+  <g filter="url(#cra)">
+    <rect x="70" y="112" width="10" height="44" fill="#8b5a2b"/>
+    <circle cx="75" cy="106" r="26" fill="#2e8b3d"/>
+    <rect x="258" y="120" width="9" height="36" fill="#8b5a2b"/>
+    <circle cx="262" cy="114" r="21" fill="#2e8b3d"/>
+  </g>
+  <g filter="url(#tem)" fill="none" stroke="#2b2b2b" stroke-width="3">
+    <circle cx="75" cy="106" r="26"/><path d="M70 132v24M80 132v24"/>
+    <circle cx="262" cy="114" r="21"/><path d="M258 135v21M267 135v21"/>
+  </g>
+</svg>

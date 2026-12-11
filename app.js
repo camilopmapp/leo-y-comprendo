@@ -8,7 +8,7 @@
    - Panel docente con diagnóstico por tipo de pregunta y por texto. */
 (function () {
   'use strict';
-  const VERSION = '1.3.0';
+  const VERSION = '1.4.0';
   const LS = { codigo: 'lyc_codigo', resp: 'lyc_respuestas', lec: 'lyc_lecturas', pin: 'lyc_pin', tam: 'lyc_tam' };
   const $ = (id) => document.getElementById(id);
   const textos = window.CONTENIDO;
@@ -160,6 +160,11 @@
     actual = t;
     lectura = { codigo, texto: t.id, sesion: Date.now().toString(36), inicio: new Date().toISOString(), fin: '', segundosLectura: 0, audios: 0, glosario: 0, completada: false };
     pintarTexto($('texto'), t);
+    // ilustración del ambiente del texto (no muestra datos que se preguntan)
+    const img = document.createElement('img');
+    img.className = 'ilustracion'; img.alt = ''; img.src = 'img/textos/' + t.id + '.svg';
+    img.width = 400; img.height = 220;
+    $('texto').prepend(img);
     $('avisoVoz').hidden = true;
     mostrar('vLectura', t.titulo, verLista);
   }
