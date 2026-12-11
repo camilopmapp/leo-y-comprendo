@@ -21,8 +21,9 @@
 <main id="app">
   <!-- Inicio -->
   <section id="vInicio" class="vista">
-    <div class="logo" aria-hidden="true">📖</div>
-    <h2>¡Hola!</h2>
+    <div class="escena"><img src="img/popayan.svg" alt="" width="400" height="260"></div>
+    <div class="tarjeta-inicio">
+    <h2 class="saludo">¡Hola! Vamos a leer</h2>
     <p class="guia">Escribe el código que te dio tu profesor. <strong>No escribas tu nombre.</strong></p>
     <form id="formCodigo" autocomplete="off">
       <label for="inCodigo" class="sr">Código</label>
@@ -30,11 +31,13 @@
       <p id="errCodigo" class="error" hidden>El código debe tener de 2 a 8 letras o números, sin espacios.</p>
       <button class="btn grande" type="submit">Entrar</button>
     </form>
+    </div>
     <button id="btnDocente" class="enlace">Soy docente</button>
   </section>
 
   <!-- Lista de lecturas -->
   <section id="vLista" class="vista" hidden>
+    <div class="banda"><img src="img/popayan.svg" alt="" width="400" height="260"></div>
     <p class="guia">Elige una lectura. Las estrellas muestran cuántas preguntas acertaste al primer intento.</p>
     <ul id="lista" class="lista"></ul>
     <button id="btnSalir" class="btn secundario">Cambiar de código</button>

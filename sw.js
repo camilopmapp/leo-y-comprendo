@@ -1,6 +1,6 @@
 // Leo y Comprendo — trabajador de servicio: guarda la aplicación para usarla sin conexión.
-const CACHE = 'leo-y-comprendo-v1.0.0';
-const ARCHIVOS = ['./', 'index.html', 'styles.css', 'app.js', 'content.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'leo-y-comprendo-v1.0.1';
+const ARCHIVOS = ['./', 'index.html', 'styles.css', 'app.js', 'content.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'img/popayan.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
 });

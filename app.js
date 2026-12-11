@@ -2,7 +2,7 @@
    Sin conexión, sin datos personales: cada registro se asocia solo a un código. */
 (function () {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.0.1';
   const LS = { codigo: 'lyc_codigo', resp: 'lyc_respuestas', lec: 'lyc_lecturas', pin: 'lyc_pin', tam: 'lyc_tam' };
   const $ = (id) => document.getElementById(id);
   const textos = window.CONTENIDO;

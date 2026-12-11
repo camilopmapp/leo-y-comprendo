@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Dibujo a crayón de Popayán: montañas, volcán, puente, casas blancas y una cometa">
+  <defs>
+    <!-- trazo irregular, como de lápiz o crayón -->
+    <filter id="tembloroso" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- relleno ceroso con grano de papel -->
+    <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="11" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.55" result="ga"/>
+      <feComposite in="d" in2="ga" operator="in"/>
+    </filter>
+    <pattern id="rayas" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- sol -->
+  <g filter="url(#crayon)">
+    <circle cx="345" cy="48" r="22" fill="#f6c343"/>
+  </g>
+  <g filter="url(#tembloroso)" stroke="#f0a92b" stroke-width="3" stroke-linecap="round">
+    <path d="M345 14v-8M345 90v-8M311 48h-8M387 48h-8M321 24l-6-6M375 78l-6-6M369 24l6-6M315 78l6-6"/>
+  </g>
+
+  <!-- nubes a lápiz -->
+  <g filter="url(#tembloroso)" fill="none" stroke="#7d8a96" stroke-width="1.6" stroke-linecap="round">
+    <path d="M40 52c4-12 22-12 24-2 6-8 22-4 20 6 10 0 10 12 0 12H44c-10 0-12-12-4-16z"/>
+    <path d="M206 34c3-9 17-9 19-1 5-6 17-3 15 5 8 0 8 9 0 9h-31c-8 0-9-9-3-13z"/>
+  </g>
+
+  <!-- volcán Puracé con humo -->
+  <g filter="url(#crayon)">
+    <path d="M196 150 L262 74 L278 74 L344 150 Z" fill="#8d7b6a"/>
+    <path d="M262 74 L278 74 L286 86 L254 86 Z" fill="#6f6255"/>
+  </g>
+  <g filter="url(#tembloroso)" fill="none" stroke="#9aa3ab" stroke-width="2.2" stroke-linecap="round">
+    <path d="M270 70c-8-8 4-14-2-22 8 2 10 10 4 16 10-4 14-14 8-22"/>
+  </g>
+
+  <!-- montañas verdes -->
+  <g filter="url(#crayon)">
+    <path d="M-10 170 C40 110 90 104 140 140 C170 120 200 118 230 150 L-10 190Z" fill="#5fae6b"/>
+    <path d="M150 176 C220 120 300 112 410 150 L410 200 L150 200Z" fill="#4c9a5a"/>
+    <path d="M-10 176 C60 150 140 150 220 172 C300 156 360 160 410 172 L410 260 L-10 260Z" fill="#79c07a"/>
+    <path d="M-10 176 C60 150 140 150 220 172 C300 156 360 160 410 172 L410 260 L-10 260Z" fill="url(#rayas)"/>
+  </g>
+
+  <!-- el Morro: pirámide de pasto -->
+  <g filter="url(#crayon)">
+    <path d="M24 186 L60 146 L96 186 Z" fill="#3f8a4c"/>
+  </g>
+  <g filter="url(#tembloroso)" fill="none" stroke="#2e5d36" stroke-width="1.4">
+    <path d="M36 172h48M46 160h28"/>
+  </g>
+
+  <!-- casas blancas con techo de teja -->
+  <g filter="url(#crayon)">
+    <rect x="108" y="170" width="42" height="30" fill="#fbfaf6"/>
+    <path d="M104 172 L129 154 L154 172 Z" fill="#c4553b"/>
+    <rect x="156" y="164" width="30" height="36" fill="#fbfaf6"/>
+    <path d="M152 166 L171 150 L190 166 Z" fill="#b84a33"/>
+    <rect x="300" y="168" width="40" height="32" fill="#fbfaf6"/>
+    <path d="M296 170 L320 152 L344 170 Z" fill="#c4553b"/>
+    <!-- torre -->
+    <rect x="346" y="134" width="20" height="66" fill="#fbfaf6"/>
+    <path d="M343 136 L356 118 L369 136 Z" fill="#b84a33"/>
+  </g>
+  <g filter="url(#tembloroso)" fill="none" stroke="#4b4b4b" stroke-width="1.3">
+    <rect x="108" y="170" width="42" height="30"/><rect x="156" y="164" width="30" height="36"/>
+    <rect x="300" y="168" width="40" height="32"/><rect x="346" y="134" width="20" height="66"/>
+    <path d="M120 200v-14h10v14M166 200v-12h10v12M312 200v-14h10v14"/>
+    <circle cx="356" cy="148" r="5"/><path d="M356 148v-3M356 148h3"/>
+    <rect x="138" y="178" width="7" height="7"/><rect x="328" y="176" width="7" height="7"/>
+  </g>
+
+  <!-- Puente del Humilladero: arcos de ladrillo -->
+  <g filter="url(#crayon)">
+    <path d="M186 214 H300 V232 H186 Z" fill="#c8693f"/>
+    <path d="M190 232 v-6 a8 8 0 0 1 16 0 v6Z M210 232 v-6 a8 8 0 0 1 16 0 v6Z M230 232 v-7 a10 10 0 0 1 20 0 v7Z M254 232 v-6 a8 8 0 0 1 16 0 v6Z M274 232 v-6 a8 8 0 0 1 16 0 v6Z" fill="#79c07a"/>
+  </g>
+  <g filter="url(#tembloroso)" fill="none" stroke="#7a3a22" stroke-width="1.4">
+    <path d="M186 214H300M186 222H300"/>
+  </g>
+
+  <!-- cometa con cola -->
+  <g filter="url(#crayon)">
+    <path d="M92 62 L112 40 L132 62 L112 92 Z" fill="#e2574c"/>
+    <path d="M112 40 L132 62 L112 92 Z" fill="#f2b134"/>
+  </g>
+  <g filter="url(#tembloroso)" fill="none" stroke="#4b4b4b" stroke-width="1.3" stroke-linecap="round">
+    <path d="M92 62H132M112 40V92"/>
+    <path d="M112 92c-6 10 6 16 0 26s6 16 0 26" stroke="#3a7bd5" stroke-width="1.8"/>
+    <path d="M106 104l12-4M104 124l12-3" stroke="#e2574c" stroke-width="3"/>
+    <path d="M112 92 Q140 160 132 214" stroke="#6b6b6b" stroke-width="1"/>
+  </g>
+
+  <!-- cóndor -->
+  <g filter="url(#tembloroso)" fill="none" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M196 92c8-8 16-8 22 0 6-8 14-8 22 0"/>
+  </g>
+</svg>
