@@ -8,7 +8,7 @@
    - Panel docente con diagnóstico por tipo de pregunta y por texto. */
 (function () {
   'use strict';
-  const VERSION = '1.2.0';
+  const VERSION = '1.3.0';
   const LS = { codigo: 'lyc_codigo', resp: 'lyc_respuestas', lec: 'lyc_lecturas', pin: 'lyc_pin', tam: 'lyc_tam' };
   const $ = (id) => document.getElementById(id);
   const textos = window.CONTENIDO;

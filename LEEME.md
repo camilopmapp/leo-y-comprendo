@@ -1,4 +1,4 @@
-# Leo y Comprendo — versión 1.2.0
+# Leo y Comprendo — versión 1.3.0
 
 Aplicación web progresiva de comprensión lectora literal para grado quinto. Tiene 8 textos ambientados en Popayán y el Cauca, con 5 preguntas literales cada uno. Funciona sin internet después de abrirla una vez.
 
@@ -24,3 +24,7 @@ Aplicación web progresiva de comprensión lectora literal para grado quinto. Ti
 ## Actualizar
 
 Si cambias un texto en `content.js`, cambia también el número de versión en `sw.js` (`leo-y-comprendo-v1.0.1`). Así los celulares descargan la versión nueva la próxima vez que tengan internet.
+
+## Audios
+
+Los audios de los textos se generan con las voces neuronales colombianas de Microsoft (es-CO-SalomeNeural, femenina, en los textos impares, y es-CO-GonzaloNeural, masculina, en los pares) mediante la herramienta de código abierto Edge-TTS, a una velocidad 8 % menor que la normal. El script está en `herramientas/generar_audios.py`. Además de los audios, calcula el segundo en que empieza cada oración (`window.TIEMPOS` en `content.js`), que se usa para la lectura sincronizada.
