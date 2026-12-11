@@ -1,4 +1,4 @@
-# Leo y Comprendo — versión 1.1.0
+# Leo y Comprendo — versión 1.2.0
 
 Aplicación web progresiva de comprensión lectora literal para grado quinto. Tiene 8 textos ambientados en Popayán y el Cauca, con 5 preguntas literales cada uno. Funciona sin internet después de abrirla una vez.
 

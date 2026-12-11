@@ -52,6 +52,7 @@
         <button id="btnMas" class="icono" aria-label="Letra más grande">A+</button>
       </div>
     </div>
+    <p class="guia mini-guia">Las palabras <span class="glosa-ej">subrayadas</span> tienen significado: tócalas.</p>
     <p id="avisoVoz" class="aviso" hidden>Este celular no tiene voz en español disponible. Puedes leer el texto en silencio.</p>
     <article id="texto" class="texto"></article>
     <button id="btnIrPreguntas" class="btn grande">Ya leí. Ir a las preguntas</button>
@@ -65,7 +66,15 @@
       <h2 id="enunciado"></h2>
       <button id="btnLeerPregunta" class="icono" aria-label="Escuchar la pregunta">🔊</button>
     </div>
+    <p id="frase" class="frase" hidden></p>
     <div id="opciones" class="opciones"></div>
+    <div id="ordenar" class="ordenar" hidden></div>
+    <div id="botonesOrden" class="botones-fila" hidden>
+      <button id="btnBorrarOrden" class="btn secundario">Empezar de nuevo</button>
+      <button id="btnComprobar" class="btn">Comprobar</button>
+    </div>
+    <p id="guiaTocar" class="guia tocar-guia" hidden>👆 Toca una oración del texto.</p>
+    <article id="textoTocar" class="texto tocable" hidden></article>
     <div id="retro" class="retro" hidden></div>
     <details id="verTexto" class="vertexto">
       <summary>Ver el texto</summary>
@@ -99,7 +108,15 @@
   <section id="vDocente" class="vista" hidden>
     <h2>Registro de uso</h2>
     <p class="guia">Los datos se guardan solo en este celular y se identifican con códigos, sin nombres.</p>
+    <label for="selCodigo" class="etq">Ver datos de:</label>
+    <select id="selCodigo"></select>
+    <h3>Por código</h3>
     <div id="resumen" class="tabla-cont"></div>
+    <h3>Por tipo de pregunta</h3>
+    <p class="guia">Porcentaje de aciertos al primer intento. Lo más bajo indica qué habilidad del nivel literal hay que reforzar.</p>
+    <div id="porTipo" class="tabla-cont"></div>
+    <h3>Por texto</h3>
+    <div id="porTexto" class="tabla-cont"></div>
     <div class="botones">
       <button id="btnCsvRes" class="btn">Descargar respuestas (CSV)</button>
       <button id="btnCsvLec" class="btn">Descargar lecturas (CSV)</button>
@@ -109,6 +126,17 @@
     <p class="pie">Leo y Comprendo · versión <span id="version"></span></p>
   </section>
 </main>
+
+<div id="glosa" class="modal" hidden>
+  <div class="caja" role="dialog" aria-labelledby="glosaPal">
+    <p class="glosa-pal" id="glosaPal"></p>
+    <p id="glosaDef" class="glosa-def"></p>
+    <div class="botones-fila">
+      <button id="glosaOir" class="btn secundario">🔊 Escuchar</button>
+      <button id="glosaCerrar" class="btn">Entendido</button>
+    </div>
+  </div>
+</div>
 
 <div id="confirmar" class="modal" hidden>
   <div class="caja">

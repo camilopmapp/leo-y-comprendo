@@ -137,3 +137,30 @@ input::placeholder { text-transform: none; letter-spacing: 0; color: #8a948f; fo
 .saludo { font-size: 28px; margin: 0 0 8px; color: var(--primario); }
 .banda { margin: 0 0 14px; border-radius: 16px; overflow: hidden; background: #eaf4fb; border: 1px solid var(--borde); }
 .banda img { display: block; width: 100%; height: 120px; object-fit: cover; object-position: center 70%; }
+/* v1.2 */
+.oracion { border-radius: 6px; transition: background .2s; }
+.oracion.leyendo { background: #d8ecff; box-shadow: 0 0 0 3px #d8ecff; }
+.oracion.marcada { background: var(--resalte); box-shadow: 0 0 0 2px var(--acento); }
+.texto h3.leyendo { background: #d8ecff; border-radius: 6px; }
+.parrafo-pista { outline: 3px dashed var(--acento); outline-offset: 6px; border-radius: 6px; }
+.glosa { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline dotted 2px var(--primario); text-underline-offset: 4px; cursor: pointer; }
+.glosa-ej { text-decoration: underline dotted 2px var(--primario); text-underline-offset: 4px; }
+.mini-guia { font-size: 15px; margin: -4px 0 10px; }
+.glosa-pal { font-size: 24px; font-weight: 800; color: var(--primario); margin: 0 0 6px; }
+.glosa-def { font-size: 19px; margin: 0 0 8px; }
+.frase { background: var(--tarjeta); border: 2px dashed var(--borde); border-radius: 14px; padding: 14px; font-size: 20px; }
+.frase .hueco { display: inline-block; min-width: 90px; border-bottom: 3px solid var(--primario); text-align: center; font-weight: 800; color: var(--primario); }
+.ordenar { display: grid; gap: 10px; margin: 8px 0; }
+.paso { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 12px 14px; min-height: 56px; border: 2px solid var(--borde); border-radius: 14px; background: var(--tarjeta); font: inherit; font-size: 18px; color: var(--tinta); cursor: pointer; }
+.paso .n { flex: 0 0 36px; height: 36px; border-radius: 50%; border: 2px dashed var(--borde); display: grid; place-items: center; font-weight: 800; color: var(--primario); }
+.paso.elegido .n { border: 0; background: var(--primario); color: #fff; }
+.paso.mal { border-color: var(--mal); background: var(--mal-fondo); }
+.paso.bien { border-color: var(--bien); background: var(--bien-fondo); }
+.tocable .oracion { cursor: pointer; }
+.tocable .oracion.mal { background: var(--mal-fondo); box-shadow: 0 0 0 2px var(--mal); }
+.tocable .oracion.bien { background: var(--bien-fondo); box-shadow: 0 0 0 2px var(--bien); }
+.tocar-guia { font-weight: 700; color: var(--primario); margin: 8px 0; }
+.etq { display: block; font-weight: 700; margin: 8px 0 4px; }
+select { width: 100%; font: inherit; padding: 10px; border-radius: 10px; border: 2px solid var(--borde); background: #fff; }
+#vDocente h3 { margin: 20px 0 6px; font-size: 18px; }
+td.bajo { color: var(--mal); font-weight: 700; }

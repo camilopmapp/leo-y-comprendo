@@ -135,3 +135,117 @@ window.CONTENIDO = [
     ]
   }
 ];
+
+// ---------- v1.2: glosario y actividades adicionales del nivel literal ----------
+// glosario: "palabra" debe aparecer tal cual en el texto (se marca la primera aparición).
+// tocar: el estudiante toca la oración que contiene "objetivo".
+// completar: frase con espacio en blanco; "evidencia" es el fragmento del texto que la respalda.
+// ordenar: "pasos" están en el orden correcto; la aplicación los mezcla.
+window.EXTRA = {
+  T1: {
+    glosario: [
+      { palabra: 'varillas', def: 'Palos delgados y largos.' },
+      { palabra: 'guadua', def: 'Planta parecida al bambú, de tallo duro, que se usa para construir.' },
+      { palabra: 'papel seda', def: 'Papel muy delgado y liviano.' },
+      { palabra: 'desenredó', def: 'Soltó los nudos o vueltas del hilo.' }
+    ],
+    actividades: [
+      { id: 'T1A1', tipo: 'Localizar en el texto', modo: 'tocar', enunciado: 'Toca la oración que dice qué hicieron los amigos de Samuel cuando vieron la cometa.', objetivo: 'Sus amigos Luisa y Kevin se acercaron a mirarla y aplaudieron.' },
+      { id: 'T1A2', tipo: 'Completar', modo: 'completar', enunciado: 'Completa la oración con la palabra del texto.', frase: 'Le pegaron una cola larga hecha con tiras de ____.', opciones: ['tela', 'papel', 'plástico'], correcta: 0, evidencia: 'una cola larga hecha con tiras de tela' },
+      { id: 'T1A3', tipo: 'Secuencia', modo: 'ordenar', enunciado: 'Ordena lo que pasó en la historia. Toca los hechos del primero al último.', pasos: ['Samuel y su abuelo hicieron la cometa.', 'La cometa cayó al suelo dos veces.', 'La cometa subió alto sobre los árboles.', 'El hilo se enredó en un árbol.'] }
+    ]
+  },
+  T2: {
+    glosario: [
+      { palabra: 'fraile', def: 'Hombre que pertenece a una comunidad religiosa.' },
+      { palabra: 'arcos de medio punto', def: 'Arcos con forma de media circunferencia.' },
+      { palabra: 'calicanto', def: 'Mezcla de piedra y cal que se usaba para construir.' },
+      { palabra: 'mirador', def: 'Lugar alto desde donde se ve un paisaje.' }
+    ],
+    actividades: [
+      { id: 'T2A1', tipo: 'Localizar en el texto', modo: 'tocar', enunciado: 'Toca la oración que dice cómo son los arcos del centro.', objetivo: 'Los arcos del centro son más anchos que los demás.' },
+      { id: 'T2A2', tipo: 'Completar', modo: 'completar', enunciado: 'Completa la oración con la palabra del texto.', frase: 'Hoy el puente sigue siendo un monumento histórico y un ____.', opciones: ['mirador', 'mercado', 'colegio'], correcta: 0, evidencia: 'un monumento histórico y un mirador' },
+      { id: 'T2A3', tipo: 'Secuencia', modo: 'ordenar', enunciado: 'Ordena los hechos del más antiguo al más reciente.', pasos: ['El terreno tenía una falla y la gente subía casi de rodillas.', 'Se construyó el puente a finales del siglo XIX.', 'El puente fue la entrada principal a la ciudad.', 'Hoy el puente es un monumento histórico y un mirador.'] }
+    ]
+  },
+  T3: {
+    glosario: [
+      { palabra: 'sendero', def: 'Camino angosto.' },
+      { palabra: 'cima', def: 'La parte más alta de un cerro o una montaña.' },
+      { palabra: 'pirámide', def: 'Construcción de base ancha que se va haciendo más angosta hacia arriba.' }
+    ],
+    actividades: [
+      { id: 'T3A1', tipo: 'Localizar en el texto', modo: 'tocar', enunciado: 'Toca la oración que dice qué le prometió Tomás a su hermana.', objetivo: 'En la tarde, Tomás le contó a su hermana Sara todo lo que había aprendido y le prometió llevarla el próximo domingo.' },
+      { id: 'T3A2', tipo: 'Completar', modo: 'completar', enunciado: 'Completa la oración con la palabra del texto.', frase: 'Desde arriba se veían los techos ____.', opciones: ['rojos', 'azules', 'verdes'], correcta: 0, evidencia: 'se veían los techos rojos' },
+      { id: 'T3A3', tipo: 'Secuencia', modo: 'ordenar', enunciado: 'Ordena lo que pasó en la historia. Toca los hechos del primero al último.', pasos: ['El papá le propuso a Tomás subir al Morro.', 'Tomás vio a varios niños elevando cometas.', 'El papá le explicó que el Morro es una pirámide.', 'Tomás le contó todo a su hermana Sara.'] }
+    ]
+  },
+  T4: {
+    glosario: [
+      { palabra: 'colonial', def: 'De la época en que España gobernaba el territorio que hoy es Colombia.' },
+      { palabra: 'procesiones', def: 'Desfiles religiosos en los que las personas caminan en orden por las calles.' },
+      { palabra: 'cargueros', def: 'Personas que llevan los pasos sobre sus hombros.' },
+      { palabra: 'Patrimonio', def: 'Bien o tradición valiosa que se hereda y se debe cuidar.' }
+    ],
+    actividades: [
+      { id: 'T4A1', tipo: 'Localizar en el texto', modo: 'tocar', enunciado: 'Toca la oración que dice cuánto recorre cada procesión.', objetivo: 'Cada una recorre cerca de dos kilómetros por las calles del centro histórico.' },
+      { id: 'T4A2', tipo: 'Completar', modo: 'completar', enunciado: 'Completa la oración con la palabra del texto.', frase: 'Los pasos van adornados con muchas ____.', opciones: ['flores', 'luces', 'cintas'], correcta: 0, evidencia: 'Los pasos van adornados con muchas flores' },
+      { id: 'T4A3', tipo: 'Secuencia', modo: 'ordenar', enunciado: 'Ordena las ideas en el mismo orden en que aparecen en el texto.', pasos: ['La Semana Santa se celebra desde la época colonial.', 'Se realizan cinco procesiones en las noches.', 'Los pasos son llevados en hombros por los cargueros.', 'En 2009, la Unesco incluyó las procesiones en su lista.'] }
+    ]
+  },
+  T5: {
+    glosario: [
+      { palabra: 'municipio', def: 'Pueblo o ciudad que tiene su propio alcalde.' },
+      { palabra: 'misak', def: 'Pueblo indígena que vive en el Cauca, sobre todo en Silvia.' },
+      { palabra: 'chaquiras', def: 'Bolitas pequeñas de colores, con un hueco, que se usan para hacer collares.' },
+      { palabra: 'aguapanela', def: 'Bebida hecha con panela y agua.' }
+    ],
+    actividades: [
+      { id: 'T5A1', tipo: 'Localizar en el texto', modo: 'tocar', enunciado: 'Toca la oración que dice qué compró el tío Andrés.', objetivo: 'El tío Andrés compró papas, cebollas y una mochila tejida para regalarle a la mamá de Mariana.' },
+      { id: 'T5A2', tipo: 'Completar', modo: 'completar', enunciado: 'Completa la oración con la palabra del texto.', frase: 'Los hombres usaban ponchos negros y faldas ____.', opciones: ['azules', 'rojas', 'blancas'], correcta: 0, evidencia: 'los hombres usaban ponchos negros y faldas azules' },
+      { id: 'T5A3', tipo: 'Secuencia', modo: 'ordenar', enunciado: 'Ordena lo que pasó en la historia. Toca los hechos del primero al último.', pasos: ['Mariana y su tío salieron de Popayán en bus.', 'Llegaron a la plaza de Silvia.', 'Mariana escogió un collar de chaquiras.', 'Mariana se quedó dormida en el bus de regreso.'] }
+    ]
+  },
+  T6: {
+    glosario: [
+      { palabra: 'extensión', def: 'Tamaño de un terreno.' },
+      { palabra: 'volcán activo', def: 'Volcán que todavía puede hacer erupción.' },
+      { palabra: 'páramos', def: 'Zonas altas y frías de las montañas, donde nace mucha agua.' },
+      { palabra: 'reintroducido', def: 'Llevado de nuevo a un lugar donde antes vivía.' }
+    ],
+    actividades: [
+      { id: 'T6A1', tipo: 'Localizar en el texto', modo: 'tocar', enunciado: 'Toca la oración que dice qué deben hacer los visitantes para cuidar el parque.', objetivo: 'Por todo esto, los visitantes deben cuidar el parque: no dejar basura, no hacer ruido y seguir los caminos señalados.' },
+      { id: 'T6A2', tipo: 'Completar', modo: 'completar', enunciado: 'Completa la oración con la palabra del texto.', frase: 'El cóndor de los Andes es un ave enorme que vuela muy ____.', opciones: ['alto', 'bajo', 'despacio'], correcta: 0, evidencia: 'un ave enorme que vuela muy alto' },
+      { id: 'T6A3', tipo: 'Secuencia', modo: 'ordenar', enunciado: 'Ordena las ideas en el mismo orden en que aparecen en el texto.', pasos: ['El parque fue creado en 1961.', 'En el parque está el volcán Puracé.', 'En el parque nacen cuatro ríos.', 'En sus páramos vive el cóndor de los Andes.'] }
+    ]
+  },
+  T7: {
+    glosario: [
+      { palabra: 'pipián', def: 'Guiso de papa con maní, típico de Popayán.' },
+      { palabra: 'machacó', def: 'Aplastó con fuerza hasta deshacer.' },
+      { palabra: 'achiote', def: 'Semilla que les da color rojo o naranja a las comidas.' },
+      { palabra: 'Gastronomía', def: 'El arte de preparar comidas.' }
+    ],
+    actividades: [
+      { id: 'T7A1', tipo: 'Localizar en el texto', modo: 'tocar', enunciado: 'Toca la oración que dice cómo cerró Valentina cada círculo de masa.', objetivo: 'En cada círculo puso una cucharada de pipián y lo cerró en forma de media luna.' },
+      { id: 'T7A2', tipo: 'Completar', modo: 'completar', enunciado: 'Completa la oración con la palabra del texto.', frase: 'El achiote le dio a la mezcla un color ____.', opciones: ['naranja', 'verde', 'morado'], correcta: 0, evidencia: 'le dio a la mezcla un color naranja' },
+      { id: 'T7A3', tipo: 'Secuencia', modo: 'ordenar', enunciado: 'Ordena los pasos de la receta. Toca del primero al último.', pasos: ['La abuela cocinó las papas y las machacó.', 'La abuela mezcló la papa con el maní y el achiote.', 'Valentina formó círculos de masa y puso el pipián.', 'La abuela frió las empanadas en aceite caliente.'] }
+    ]
+  },
+  T8: {
+    glosario: [
+      { palabra: 'Macizo Colombiano', def: 'Grupo de montañas del sur de Colombia donde nacen grandes ríos.' },
+      { palabra: 'valles', def: 'Tierras planas entre montañas.' },
+      { palabra: 'abastecer', def: 'Darle a alguien lo que necesita, como agua o comida.' },
+      { palabra: 'desechos', def: 'Basura o restos que se botan.' }
+    ],
+    actividades: [
+      { id: 'T8A1', tipo: 'Localizar en el texto', modo: 'tocar', enunciado: 'Toca la oración que dice qué recibe el río en algunos lugares.', objetivo: 'En algunos lugares recibe basuras y aguas sucias de las ciudades.' },
+      { id: 'T8A2', tipo: 'Completar', modo: 'completar', enunciado: 'Completa la oración con la palabra del texto.', frase: 'El río Cauca le da su nombre al ____ del Cauca.', opciones: ['departamento', 'municipio', 'parque'], correcta: 0, evidencia: 'le da su nombre al departamento del Cauca' },
+      { id: 'T8A3', tipo: 'Secuencia', modo: 'ordenar', enunciado: 'Ordena el recorrido del río, desde donde nace hasta donde llega.', pasos: ['Nace en el Macizo Colombiano.', 'Atraviesa valles y montañas.', 'Se une con el río Magdalena cerca de Magangué.', 'Sus aguas llegan al mar Caribe.'] }
+    ]
+  }
+};
+
+// Segundo en que empieza cada oración en audio/Tn.mp3 (título + oraciones), calculado alineando las pausas del audio.
+window.TIEMPOS = {"T1": [0.27, 2.12, 6.41, 10.01, 13.71, 20.01, 22.71, 27.02, 32.44, 34.6, 38.87, 42.75, 46.28, 50.94], "T2": [0.23, 2.45, 7.03, 14.97, 18.19, 21.67, 27.54, 30.75, 40.38, 43.01, 47.83], "T3": [0.23, 2.13, 6.23, 10.39, 13.16, 15.67, 21.09, 26.88, 31.99, 34.17, 40.75, 45.53, 49.0], "T4": [0.25, 2.8, 7.98, 14.42, 17.43, 25.7, 31.07, 37.23, 42.08, 47.1, 52.56, 62.64], "T5": [0.29, 2.53, 7.06, 11.41, 14.78, 17.61, 22.12, 31.13, 36.8, 41.28, 47.32], "T6": [0.28, 2.93, 7.1, 12.81, 16.64, 21.85, 26.58, 32.5, 36.55, 41.22, 48.53], "T7": [0.26, 2.91, 9.87, 14.64, 21.36, 23.78, 29.57, 35.13, 42.25, 47.88, 54.69, 58.42], "T8": [0.28, 2.13, 8.31, 15.53, 26.73, 31.18, 36.42, 43.67, 47.07, 51.83]};
