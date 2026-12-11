@@ -2,7 +2,7 @@
    Sin conexión, sin datos personales: cada registro se asocia solo a un código. */
 (function () {
   'use strict';
-  const VERSION = '1.0.1';
+  const VERSION = '1.1.0';
   const LS = { codigo: 'lyc_codigo', resp: 'lyc_respuestas', lec: 'lyc_lecturas', pin: 'lyc_pin', tam: 'lyc_tam' };
   const $ = (id) => document.getElementById(id);
   const textos = window.CONTENIDO;
@@ -108,8 +108,7 @@
     actual = t;
     lectura = { codigo, texto: t.id, sesion: Date.now().toString(36), inicio: new Date().toISOString(), fin: '', segundosLectura: 0, audios: 0, completada: false };
     pintarTexto($('texto'), t, null);
-    $('avisoVoz').hidden = !!voz() || !('speechSynthesis' in window);
-    if (!('speechSynthesis' in window)) $('avisoVoz').hidden = false;
+    $('avisoVoz').hidden = true;
     mostrar('vLectura', t.titulo, verLista);
   }
   $('btnIrPreguntas').addEventListener('click', () => {
@@ -132,7 +131,7 @@
     for (const l of pref) { const v = vs.find((x) => x.lang && x.lang.replace('_', '-') === l); if (v) return v; }
     return vs.find((x) => x.lang && x.lang.toLowerCase().startsWith('es')) || null;
   }
-  if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { if (!$('vLectura').hidden) $('avisoVoz').hidden = !!voz(); };
+  if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
   let hablando = false;
   function hablar(texto, alTerminar) {
     if (!('speechSynthesis' in window)) { $('avisoVoz').hidden = false; return false; }
@@ -146,18 +145,31 @@
     speechSynthesis.speak(u);
     return true;
   }
+  // audio grabado de cada texto (audio/T1.mp3 …); si falla, se usa la voz del celular
+  const reproductor = new Audio();
+  reproductor.preload = 'none';
   function detenerVoz() {
     if ('speechSynthesis' in window) speechSynthesis.cancel();
+    reproductor.pause();
     hablando = false;
     $('btnAudio').textContent = '🔊 Escuchar';
+  }
+  reproductor.addEventListener('ended', detenerVoz);
+  function vozCelular(t) {
+    if (hablar(t.titulo + '. ' + t.parrafos.join(' '), () => { $('btnAudio').textContent = '🔊 Escuchar'; })) {
+      $('btnAudio').textContent = '⏹ Detener';
+    }
   }
   $('btnAudio').addEventListener('click', () => {
     if (hablando) { detenerVoz(); return; }
     const t = actual;
-    if (hablar(t.titulo + '. ' + t.parrafos.join(' '), () => { $('btnAudio').textContent = '🔊 Escuchar'; })) {
-      lectura.audios++;
-      $('btnAudio').textContent = '⏹ Detener';
-    }
+    lectura.audios++;
+    const src = 'audio/' + t.id + '.mp3';
+    if (!reproductor.src.endsWith(src)) reproductor.src = src;
+    reproductor.currentTime = 0;
+    hablando = true;
+    $('btnAudio').textContent = '⏹ Detener';
+    reproductor.play().catch(() => { hablando = false; vozCelular(t); });
   });
 
   // ---------- preguntas ----------
