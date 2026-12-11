@@ -166,3 +166,22 @@ select { width: 100%; font: inherit; padding: 10px; border-radius: 10px; border:
 td.bajo { color: var(--mal); font-weight: 700; }
 /* v1.4: ilustración de cada texto */
 .ilustracion { display: block; width: calc(100% + 36px); height: auto; margin: -18px -18px 14px; border-radius: 16px 16px 0 0; border-bottom: 1px solid var(--borde); }
+/* v1.5: crucigrama */
+.btn.reto { background: var(--acento); color: #3b2a00; }
+.cruci { display: grid; gap: 3px; margin: 6px auto 12px; max-width: 100%; touch-action: manipulation; }
+.celda { aspect-ratio: 1; position: relative; border: 2px solid #4b4b4b; border-radius: 6px; background: #fff; font: inherit; font-weight: 800; font-size: clamp(14px, 4.6vw, 22px); color: var(--tinta); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.celda.vacia { visibility: hidden; }
+.celda .nro { position: absolute; top: 1px; left: 3px; font-size: 10px; font-weight: 700; color: var(--suave); }
+.celda.activa { background: #d8ecff; }
+.celda.cursor { background: #ffe9a8; border-color: var(--acento); }
+.celda.ok { background: var(--bien-fondo); border-color: var(--bien); }
+.celda.mal { background: var(--mal-fondo); border-color: var(--mal); }
+.pista-activa { display: flex; gap: 8px; align-items: center; background: var(--tarjeta); border: 2px solid var(--primario); border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; }
+.pista-activa p { margin: 0; flex: 1; font-weight: 700; }
+.teclado { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; margin-bottom: 8px; }
+.tecla { min-height: 44px; border: 0; border-radius: 8px; background: #e7ece9; font: inherit; font-weight: 800; color: var(--tinta); cursor: pointer; padding: 0; }
+.tecla.borrar { grid-column: span 2; background: #d9d5cb; }
+.pistas-tit { font-size: 18px; margin: 18px 0 6px; }
+.lista-pistas button { display: block; width: 100%; text-align: left; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; font: inherit; font-size: 16px; color: var(--tinta); cursor: pointer; }
+.lista-pistas button.hecha { border-color: var(--bien); background: var(--bien-fondo); }
+.lista-pistas button.sel { border-color: var(--primario); box-shadow: 0 0 0 2px var(--primario); }

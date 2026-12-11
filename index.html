@@ -89,8 +89,31 @@
     <h2 id="resTitulo"></h2>
     <p id="resTexto" class="guia"></p>
     <div id="resEstrellas" class="estrellas grande-e"></div>
+    <button id="btnReto" class="btn grande reto">🧩 Reto opcional: crucigrama</button>
     <button id="btnOtra" class="btn grande">Elegir otra lectura</button>
     <button id="btnRepetir" class="btn secundario">Repetir esta lectura</button>
+  </section>
+
+  <!-- Reto opcional: crucigrama -->
+  <section id="vReto" class="vista" hidden>
+    <p class="guia">🧩 <strong>Reto opcional.</strong> Las respuestas están en el texto. Este reto no cuenta en tus estrellas.</p>
+    <div id="cruciGrid" class="cruci"></div>
+    <div class="pista-activa">
+      <p id="pistaActiva"></p>
+      <button id="btnLeerPista" class="icono" aria-label="Escuchar la pista">🔊</button>
+    </div>
+    <div id="teclado" class="teclado"></div>
+    <div id="retoMsg" class="retro" hidden></div>
+    <div class="botones-fila">
+      <button id="btnRetoComprobar" class="btn">Comprobar</button>
+      <button id="btnRetoSalir" class="btn secundario">Terminar</button>
+    </div>
+    <h3 class="pistas-tit">Pistas</h3>
+    <div id="listaPistas" class="lista-pistas"></div>
+    <details class="vertexto">
+      <summary>Ver el texto</summary>
+      <article id="textoReto" class="texto mini"></article>
+    </details>
   </section>
 
   <!-- Docente: PIN -->
@@ -117,9 +140,13 @@
     <div id="porTipo" class="tabla-cont"></div>
     <h3>Por texto</h3>
     <div id="porTexto" class="tabla-cont"></div>
+    <h3>Retos opcionales (crucigrama)</h3>
+    <p class="guia">No cuentan en el puntaje de comprensión.</p>
+    <div id="porReto" class="tabla-cont"></div>
     <div class="botones">
       <button id="btnCsvRes" class="btn">Descargar respuestas (CSV)</button>
       <button id="btnCsvLec" class="btn">Descargar lecturas (CSV)</button>
+      <button id="btnCsvReto" class="btn">Descargar retos (CSV)</button>
       <button id="btnBorrar" class="btn peligro">Borrar todos los datos</button>
       <button id="btnCerrarDoc" class="btn secundario">Salir del panel</button>
     </div>

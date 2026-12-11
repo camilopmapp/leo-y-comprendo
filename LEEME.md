@@ -1,4 +1,4 @@
-# Leo y Comprendo — versión 1.4.0
+# Leo y Comprendo — versión 1.5.0
 
 Aplicación web progresiva de comprensión lectora literal para grado quinto. Tiene 8 textos ambientados en Popayán y el Cauca, con 5 preguntas literales cada uno. Funciona sin internet después de abrirla una vez.
 
@@ -32,3 +32,7 @@ Los audios de los textos se generan con las voces neuronales colombianas de Micr
 ## Ilustraciones
 
 Cada texto tiene una ilustración original de estilo infantil a crayón (`img/textos/Tn.svg`), generada con `herramientas/dibujos.py`. Las ilustraciones muestran el ambiente del texto y evitan a propósito los datos que se preguntan (por ejemplo, la cometa del texto 1 no tiene color y en el texto 2 no se pueden contar los arcos del puente), para que el estudiante responda leyendo y no mirando el dibujo.
+
+## Reto opcional: crucigrama
+
+Al terminar cada texto, el estudiante puede resolver un crucigrama de cinco palabras. Las pistas son preguntas literales cuyas respuestas están en el texto, y se escribe con un teclado propio de la aplicación. El reto se registra aparte (`lyc_retos`) y no cuenta en el puntaje de comprensión ni en las estrellas. Las palabras y pistas están en `herramientas/crucigramas_palabras.json`, y la cuadrícula se calcula con `herramientas/crucigramas.py`.

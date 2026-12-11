@@ -8,8 +8,8 @@
    - Panel docente con diagnóstico por tipo de pregunta y por texto. */
 (function () {
   'use strict';
-  const VERSION = '1.4.0';
-  const LS = { codigo: 'lyc_codigo', resp: 'lyc_respuestas', lec: 'lyc_lecturas', pin: 'lyc_pin', tam: 'lyc_tam' };
+  const VERSION = '1.5.0';
+  const LS = { codigo: 'lyc_codigo', resp: 'lyc_respuestas', lec: 'lyc_lecturas', pin: 'lyc_pin', tam: 'lyc_tam', retos: 'lyc_retos' };
   const $ = (id) => document.getElementById(id);
   const textos = window.CONTENIDO;
   const EXTRA = window.EXTRA || {};
@@ -39,7 +39,7 @@
   let ordenElegido = [];
 
   // ---------- navegación ----------
-  const vistas = ['vInicio', 'vLista', 'vLectura', 'vPregunta', 'vResultado', 'vPin', 'vDocente'];
+  const vistas = ['vInicio', 'vLista', 'vLectura', 'vPregunta', 'vResultado', 'vReto', 'vPin', 'vDocente'];
   function mostrar(id, titulo, atras) {
     detenerVoz();
     vistas.forEach((v) => { $(v).hidden = v !== id; });
@@ -442,6 +442,114 @@
     mostrar('vResultado', actual.titulo);
   }
   $('btnOtra').addEventListener('click', verLista);
+
+  // ---------- reto opcional: crucigrama (no cuenta en el puntaje) ----------
+  const CRU = window.CRUCIGRAMAS || {};
+  let cru = null; // { def, letras: {r_c: letra}, sel: índice de palabra, pos, reto }
+  const clave = (r, c) => r + '_' + c;
+  const celdasDe = (p) => Array.from(p.palabra, (_, i) => p.dir === 'H' ? [p.fila, p.col + i] : [p.fila + i, p.col]);
+  function abrirReto() {
+    const def = CRU[actual.id]; if (!def) return;
+    cru = { def, letras: {}, sel: 0, pos: 0, reto: { codigo, texto: actual.id, sesion: lectura.sesion, inicio: new Date().toISOString(), fin: '', palabras: def.palabras.length, correctas: 0, comprobaciones: 0, completo: false } };
+    pintarTexto($('textoReto'), actual);
+    const g = $('cruciGrid');
+    g.style.gridTemplateColumns = 'repeat(' + def.columnas + ', minmax(0, ' + (def.filas > 7 ? 36 : 44) + 'px))';
+    g.style.justifyContent = 'center';
+    pintarTeclado(); pintarCruci(); pintarPistas();
+    $('retoMsg').hidden = true;
+    mostrar('vReto', 'Reto: ' + actual.titulo, () => mostrar('vResultado', actual.titulo));
+  }
+  function pintarCruci(marcas) {
+    const d = cru.def, g = $('cruciGrid'); g.innerHTML = '';
+    const usadas = {}, numeros = {};
+    d.palabras.forEach((p, i) => { celdasDe(p).forEach(([r, c]) => { (usadas[clave(r, c)] = usadas[clave(r, c)] || []).push(i); }); numeros[clave(p.fila, p.col)] = p.num; });
+    const act = celdasDe(d.palabras[cru.sel]).map(([r, c]) => clave(r, c));
+    for (let r = 0; r < d.filas; r++) for (let c = 0; c < d.columnas; c++) {
+      const k = clave(r, c), b = document.createElement('button');
+      b.className = 'celda';
+      if (!usadas[k]) { b.classList.add('vacia'); b.tabIndex = -1; g.appendChild(b); continue; }
+      if (act.includes(k)) b.classList.add('activa');
+      if (act[cru.pos] === k) b.classList.add('cursor');
+      if (marcas && marcas[k]) b.classList.add(marcas[k]);
+      b.innerHTML = (numeros[k] ? '<span class="nro">' + numeros[k] + '</span>' : '') + (cru.letras[k] || '');
+      b.setAttribute('aria-label', 'Casilla ' + (r + 1) + ', ' + (c + 1));
+      b.addEventListener('click', () => {
+        const ps = usadas[k];
+        // si la casilla es de dos palabras, un segundo toque cambia de palabra
+        const i = ps.includes(cru.sel) && act[cru.pos] === k && ps.length > 1 ? ps.find((x) => x !== cru.sel) : (ps.includes(cru.sel) ? cru.sel : ps[0]);
+        cru.sel = i; cru.pos = celdasDe(d.palabras[i]).findIndex(([rr, cc]) => clave(rr, cc) === k);
+        pintarCruci(); pintarPistas();
+      });
+      g.appendChild(b);
+    }
+    const p = d.palabras[cru.sel];
+    $('pistaActiva').textContent = p.num + (p.dir === 'H' ? ' horizontal' : ' vertical') + ' (' + p.palabra.length + ' letras): ' + p.pista;
+  }
+  function pintarPistas() {
+    const d = cru.def, cont = $('listaPistas'); cont.innerHTML = '';
+    [['H', 'Horizontales'], ['V', 'Verticales']].forEach(([dir, tit]) => {
+      const ps = d.palabras.map((p, i) => ({ p, i })).filter((x) => x.p.dir === dir).sort((a, b) => a.p.num - b.p.num);
+      if (!ps.length) return;
+      const h = document.createElement('p'); h.className = 'etq'; h.textContent = tit; cont.appendChild(h);
+      ps.forEach(({ p, i }) => {
+        const b = document.createElement('button');
+        b.textContent = p.num + '. ' + p.pista;
+        if (i === cru.sel) b.classList.add('sel');
+        if (celdasDe(p).every(([r, c]) => cru.letras[clave(r, c)] === p.palabra[celdasDe(p).findIndex(([rr, cc]) => rr === r && cc === c)])) b.classList.add('hecha');
+        b.addEventListener('click', () => { cru.sel = i; cru.pos = 0; pintarCruci(); pintarPistas(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        cont.appendChild(b);
+      });
+    });
+  }
+  function pintarTeclado() {
+    const t = $('teclado'); t.innerHTML = '';
+    'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach((l) => {
+      const b = document.createElement('button'); b.className = 'tecla'; b.textContent = l;
+      b.addEventListener('click', () => escribir(l)); t.appendChild(b);
+    });
+    const del = document.createElement('button'); del.className = 'tecla borrar'; del.textContent = '⌫'; del.setAttribute('aria-label', 'Borrar');
+    del.addEventListener('click', () => escribir(null)); t.appendChild(del);
+  }
+  function escribir(l) {
+    const p = cru.def.palabras[cru.sel], cs = celdasDe(p);
+    if (l === null) {
+      const k = clave(...cs[cru.pos]);
+      if (cru.letras[k]) delete cru.letras[k]; else if (cru.pos > 0) { cru.pos--; delete cru.letras[clave(...cs[cru.pos])]; }
+    } else {
+      cru.letras[clave(...cs[cru.pos])] = l;
+      if (cru.pos < cs.length - 1) cru.pos++;
+    }
+    $('retoMsg').hidden = true;
+    pintarCruci(); pintarPistas();
+  }
+  $('btnLeerPista').addEventListener('click', () => { const p = cru.def.palabras[cru.sel]; hablar(p.pista); });
+  $('btnRetoComprobar').addEventListener('click', () => {
+    const d = cru.def, marcas = {};
+    let ok = 0;
+    cru.reto.comprobaciones++;
+    d.palabras.forEach((p) => {
+      const cs = celdasDe(p); const bien = cs.every(([r, c], i) => cru.letras[clave(r, c)] === p.palabra[i]);
+      if (bien) ok++;
+      cs.forEach(([r, c], i) => { const k = clave(r, c); if (!cru.letras[k]) return; if (marcas[k] !== 'ok') marcas[k] = cru.letras[k] === p.palabra[i] ? 'ok' : 'mal'; });
+    });
+    cru.reto.correctas = ok;
+    const m = $('retoMsg'); m.hidden = false;
+    if (ok === d.palabras.length) {
+      cru.reto.completo = true;
+      m.className = 'retro bien'; m.innerHTML = '<strong>¡Completaste el reto!</strong> Encontraste las ' + ok + ' palabras.';
+      guardarReto();
+    } else {
+      m.className = 'retro mal'; m.innerHTML = 'Tienes <strong>' + ok + ' de ' + d.palabras.length + '</strong> palabras bien. Las letras en rojo no van ahí. Si no recuerdas una respuesta, abre «Ver el texto».';
+    }
+    pintarCruci(marcas); pintarPistas();
+  });
+  function guardarReto() {
+    if (!cru || cru.reto.guardado) return;
+    cru.reto.fin = new Date().toISOString(); cru.reto.guardado = true;
+    const r = leer(LS.retos, []); r.push(Object.assign({}, cru.reto)); guardar(LS.retos, r);
+  }
+  $('btnRetoSalir').addEventListener('click', () => { if (cru && cru.reto.comprobaciones > 0) guardarReto(); verLista(); });
+  $('btnReto').addEventListener('click', abrirReto);
   $('btnRepetir').addEventListener('click', () => abrirTexto(actual));
 
   // ---------- docente ----------
@@ -497,6 +605,13 @@
       const ses = r.filter((x) => x.tipo === tp && x.intento >= 3).length;
       return '<tr><td>' + tp + '</td><td>' + a.length + '</td>' + celdaPct(a.filter((x) => x.correcta).length, a.length) + '<td>' + ses + '</td></tr>';
     }));
+    // retos opcionales
+    const rt = leer(LS.retos, []).filter((x) => !c || x.codigo === c);
+    const cr = Array.from(new Set(rt.map((x) => x.codigo))).sort();
+    $('porReto').innerHTML = tabla(['Código', 'Retos intentados', 'Completados', 'Palabras correctas'], cr.map((k) => {
+      const a = rt.filter((x) => x.codigo === k);
+      return '<tr><td>' + k + '</td><td>' + a.length + '</td><td>' + a.filter((x) => x.completo).length + '</td><td>' + a.reduce((s2, x) => s2 + x.correctas, 0) + ' de ' + a.reduce((s2, x) => s2 + x.palabras, 0) + '</td></tr>';
+    }));
     // por texto
     $('porTexto').innerHTML = tabla(['Texto', 'Veces leído', 'Acierto 1.er intento'], textos.filter((t) => p1.some((x) => x.texto === t.id)).map((t) => {
       const a = p1.filter((x) => x.texto === t.id);
@@ -518,12 +633,14 @@
     csv(leer(LS.resp, []), ['codigo', 'texto', 'sesion', 'pregunta', 'tipo', 'modo', 'intento', 'eleccion', 'correcta', 'ayuda', 'segundos', 'fecha'])));
   $('btnCsvLec').addEventListener('click', () => descargar('leo-y-comprendo-lecturas-' + hoy() + '.csv',
     csv(leer(LS.lec, []), ['codigo', 'texto', 'sesion', 'inicio', 'fin', 'segundosLectura', 'audios', 'glosario', 'completada'])));
+  $('btnCsvReto').addEventListener('click', () => descargar('leo-y-comprendo-retos-' + hoy() + '.csv',
+    csv(leer(LS.retos, []), ['codigo', 'texto', 'sesion', 'inicio', 'fin', 'palabras', 'correctas', 'comprobaciones', 'completo'])));
   $('btnBorrar').addEventListener('click', () => {
     $('confTexto').textContent = 'Se borrarán todas las respuestas y lecturas guardadas en este celular. Descarga los archivos CSV antes si los necesitas. ¿Continuar?';
     $('confirmar').hidden = false;
   });
   $('confNo').addEventListener('click', () => { $('confirmar').hidden = true; });
-  $('confSi').addEventListener('click', () => { borrar(LS.resp); borrar(LS.lec); $('confirmar').hidden = true; verDocente(); });
+  $('confSi').addEventListener('click', () => { borrar(LS.resp); borrar(LS.lec); borrar(LS.retos); $('confirmar').hidden = true; verDocente(); });
   $('btnCerrarDoc').addEventListener('click', () => mostrar('vInicio'));
 
   // ---------- arranque ----------
